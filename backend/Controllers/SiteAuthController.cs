@@ -7,6 +7,7 @@ using Microsoft.AspNetCore.RateLimiting;
 
 namespace Buillon.Api.Controllers;
 
+// Adaptador do site HTML: reutiliza a autenticação da API com sessão em cookie.
 [ApiController]
 [Route("api/site/auth")]
 [ResponseCache(NoStore = true, Location = ResponseCacheLocation.None)]
@@ -99,6 +100,8 @@ public sealed class SiteAuthController(AutenticacaoNegocio autenticacao, SessaoN
 
     private string SessaoAtual() => $"Bearer {Request.Cookies[Cookie]}";
 
+    // HttpOnly impede leitura pelo JavaScript; Strict restringe envio entre sites.
+    // O caminho limita o cookie às rotas deste controlador.
     private CookieOptions OpcoesCookie() => new()
     {
         HttpOnly = true,

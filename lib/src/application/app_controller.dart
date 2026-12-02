@@ -3,6 +3,7 @@ import '../domain/models.dart';
 import '../domain/ranking.dart';
 import '../domain/repository.dart';
 
+/// Centraliza sessão, catálogo e ações; avisa as telas quando o estado muda.
 class AppController extends ChangeNotifier {
   AppController(this.repository);
   final BuillonRepository repository;
@@ -16,6 +17,8 @@ class AppController extends ChangeNotifier {
   String? initialLoadError;
   List<String>? _rankedRestaurantIds;
   bool get supportsDemo => repository.supportsDemo;
+  // Contas CNPJ exploram e favoritam, mas somente contas CPF avaliam.
+  // A API repete essa autorização para proteger as gravações no servidor.
   bool get canReview => user?.isOwner == false;
   bool ownsReview(Review review) => canReview && review.userId == user?.id;
   String get operationError => error ?? 'Aguarde a operação em andamento.';
@@ -46,6 +49,8 @@ class AppController extends ChangeNotifier {
   Review? myReview(String id) =>
       myReviews.where((r) => r.restaurantId == id).firstOrNull;
   Restaurant restaurant(String id) => restaurants.firstWhere((r) => r.id == id);
+  // Recarrega os dados da conta; o catálogo público continua separado dos
+  // estabelecimentos que o proprietário pode administrar.
   Future<void> _load() async {
     final source = repository;
     final owned = user?.isOwner == true && source is EstablishmentRepository
@@ -68,6 +73,8 @@ class AppController extends ChangeNotifier {
     await _refreshRanking();
   }
 
+  // Usa a ordem do banco quando disponível; na ausência dela, topTen calcula
+  // a classificação com as avaliações que já estão carregadas.
   Future<void> _refreshRanking() async {
     _rankedRestaurantIds = null;
     try {
@@ -77,6 +84,8 @@ class AppController extends ChangeNotifier {
     }
   }
 
+  // Evita ações simultâneas e encerra a espera mesmo em caso de falha.
+  // A mensagem de erro fica disponível para a tela que iniciou a operação.
   Future<bool> _run(Future<void> Function() operation) async {
     if (busy) return false;
     busy = true;
@@ -97,6 +106,7 @@ class AppController extends ChangeNotifier {
     }
   }
 
+  // Uma falha no catálogo não desfaz o login: a tela permite tentar recarregar.
   Future<bool> _authenticate(Future<UserProfile> Function() action) =>
       _run(() async {
         user = await action();
@@ -128,6 +138,7 @@ class AppController extends ChangeNotifier {
   );
   Future<bool> demo() => _authenticate(repository.enterDemo);
   Future<bool> refresh() => _run(_load);
+  // Após salvar, atualiza o painel e o catálogo para refletir a alteração.
   Future<bool> changeEstablishment(Future<void> Function() save) =>
       _run(() async {
         await save();
@@ -148,6 +159,7 @@ class AppController extends ChangeNotifier {
       favorites.remove(id);
     }
   });
+  // Só substitui a avaliação local após o repositório confirmar a gravação.
   Future<bool> saveReview(String id, int rating, String comment) =>
       _run(() async {
         if (!canReview) {
@@ -184,6 +196,7 @@ class AppController extends ChangeNotifier {
             ownsReview(review) ? review.withAuthor(updated) : review,
         ];
       });
+  // Encerra a sessão na fonte de dados e limpa o estado da conta anterior.
   Future<bool> signOut() => _run(() async {
     await repository.signOut();
     user = null;

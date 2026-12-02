@@ -1,0 +1,17 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Iniciar API do Buillon",
+      "type": "process",
+      "command": "powershell.exe",
+      "args": [
+        "-NoProfile",
+        "-ExecutionPolicy", "Bypass",
+        "-File", "${workspaceFolder}/iniciar-site.ps1",
+        "-EmSegundoPlano"
+      ],
+      "problemMatcher": []
+    }
+  ]
+}

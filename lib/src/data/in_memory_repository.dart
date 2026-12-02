@@ -15,6 +15,7 @@ class InMemoryBuillonRepository implements BuillonRepository {
   bool get supportsDemo => true;
 
   final _restaurants = demoRestaurants();
+  // Estas coleções são descartadas ao reiniciar; não sincronizam com o site.
   final _reviews = demoReviews();
   final _accounts = <String, _DemoAccount>{};
   final _favorites = <String, Set<String>>{
@@ -99,6 +100,7 @@ class InMemoryBuillonRepository implements BuillonRepository {
   @override
   Future<void> setFavorite(String restaurantId, bool favorite) async {
     _requireRestaurant(restaurantId);
+    // Cada conta tem seu próprio conjunto de restaurantes favoritos.
     final set = _favorites.putIfAbsent(_user.id, () => <String>{});
     if (favorite) {
       set.add(restaurantId);
@@ -123,6 +125,7 @@ class InMemoryBuillonRepository implements BuillonRepository {
         'Escreva um comentário entre 10 e 1.000 caracteres.',
       );
     }
+    // Uma nova avaliação do mesmo restaurante edita a anterior da conta.
     final existing = _reviews
         .where((r) => r.restaurantId == restaurantId && r.userId == user.id)
         .firstOrNull;

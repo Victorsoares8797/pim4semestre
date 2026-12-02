@@ -6,6 +6,7 @@ import 'ui/auth_screen.dart';
 import 'ui/shell.dart';
 import 'ui/theme.dart';
 
+/// Monta o aplicativo e mantém um único controlador compartilhado pelas telas.
 class BuillonApp extends StatefulWidget {
   const BuillonApp({super.key, this.repository});
   final BuillonRepository? repository;
@@ -15,6 +16,7 @@ class BuillonApp extends StatefulWidget {
 
 class _BuillonAppState extends State<BuillonApp> {
   late final controller = AppController(
+    // Sem um repositório externo, os dados existem somente na memória.
     widget.repository ?? InMemoryBuillonRepository(),
   );
   @override

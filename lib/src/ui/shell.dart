@@ -8,6 +8,7 @@ import 'ranking_screen.dart';
 import 'theme.dart';
 import 'widgets.dart';
 
+/// Navegação principal: áreas compartilhadas e painel exclusivo de conta CNPJ.
 class AppShell extends StatefulWidget {
   const AppShell({super.key, required this.controller});
   final AppController controller;
@@ -16,6 +17,7 @@ class AppShell extends StatefulWidget {
 }
 
 class _AppShellState extends State<AppShell> {
+  // Proprietários começam no painel, mas podem acessar as outras abas.
   late int _index =
       widget.controller.user?.isOwner == true &&
           widget.controller.repository is EstablishmentRepository
@@ -75,6 +77,7 @@ class _AppShellState extends State<AppShell> {
                 ],
               ),
             Expanded(
+              // Preserva o estado de cada aba ao mudar a seleção inferior.
               child: IndexedStack(
                 index: _index,
                 children: [

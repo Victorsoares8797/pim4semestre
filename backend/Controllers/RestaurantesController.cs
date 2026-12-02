@@ -8,11 +8,14 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace Buillon.Api.Controllers;
 
+// Expõe o catálogo e encaminha gravações para as regras de negócio.
+// Authorize protege no servidor as ações exclusivas de cada tipo de conta.
 [ApiController]
 [Route("api/restaurantes")]
 public sealed class RestaurantesController(RestauranteNegocio negocio, IRestauranteRepositorio restaurantes,
     AvaliacaoRepositorio avaliacoes) : ControllerBase
 {
+    // A identidade vem do JWT validado, não de um ID enviado no formulário.
     private int UsuarioId => int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!, CultureInfo.InvariantCulture);
 
     [HttpGet]
@@ -22,6 +25,7 @@ public sealed class RestaurantesController(RestauranteNegocio negocio, IRestaura
     [HttpGet("{id:int}")]
     public Task<RestauranteResposta> Obter(int id, CancellationToken ct) => negocio.ObterPorIdAsync(id, ct);
 
+    // O painel recebe somente os estabelecimentos pertencentes à conta CNPJ.
     [HttpGet("meus")]
     [Authorize(Roles = Perfis.Proprietario)]
     public Task<List<RestauranteResposta>> Meus(CancellationToken ct, int pagina = 1) =>
@@ -89,6 +93,7 @@ public sealed class RestaurantesController(RestauranteNegocio negocio, IRestaura
     [Authorize]
     public Task<List<AvaliacaoResposta>> ListarAvaliacoes(CancellationToken ct) => avaliacoes.ListarAsync(ct);
 
+    // Contas CNPJ não podem avaliar, mesmo que tentem chamar esta rota diretamente.
     [HttpPut("{id:int}/avaliacao")]
     [Authorize(Roles = Perfis.Cliente)]
     public Task<AvaliacaoResposta> Avaliar(int id, SalvarAvaliacaoDto dto, CancellationToken ct) =>

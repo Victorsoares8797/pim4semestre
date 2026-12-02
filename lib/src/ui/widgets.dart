@@ -46,6 +46,7 @@ class Brand extends StatelessWidget {
   );
 }
 
+/// Exibe imagens locais ou da rede, com uma alternativa quando o arquivo falha.
 class Photo extends StatelessWidget {
   const Photo(
     this.path, {
@@ -226,6 +227,7 @@ void openRestaurant(
   );
 }
 
+/// Cartão reutilizado nas listagens para abrir os detalhes do restaurante.
 class RestaurantCard extends StatelessWidget {
   const RestaurantCard({
     super.key,

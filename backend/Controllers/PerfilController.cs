@@ -8,6 +8,7 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace Buillon.Api.Controllers;
 
+// Perfil e favoritos pertencem à identidade autenticada, tanto CPF quanto CNPJ.
 [ApiController]
 [Route("api/perfil")]
 [Authorize(Roles = Perfis.Cliente + "," + Perfis.Proprietario)]

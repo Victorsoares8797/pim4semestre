@@ -5,6 +5,7 @@ using static Buillon.Repositorio.RestauranteRepositorio;
 
 namespace Buillon.Repositorio;
 
+// Persiste avaliações e favoritos, sempre associados à conta autenticada.
 public class AvaliacaoRepositorio(BuillonContext context)
 {
     private IQueryable<Avaliacao> Consulta() => context.Avaliacoes.AsNoTracking()
@@ -35,6 +36,7 @@ public class AvaliacaoRepositorio(BuillonContext context)
         return ParaResposta(salva);
     }
 
+    // Filtrar também pelo cliente impede apagar a avaliação de outra pessoa.
     public async Task ExcluirAsync(int id, int cliente, CancellationToken ct)
     {
         var removidos = await context.Avaliacoes.Where(a => a.Id == id && a.UsuarioId == cliente && a.Nota != null)
@@ -42,6 +44,8 @@ public class AvaliacaoRepositorio(BuillonContext context)
         if (removidos == 0) throw new ApiException(404, "Avaliação não encontrada.");
     }
 
+    // Os IDs de cliente e fornecedor pertencem a tabelas diferentes; o papel
+    // seleciona a coleção correta para não misturar favoritos entre contas.
     public async Task<List<string>> FavoritosAsync(int usuario, bool proprietario, CancellationToken ct)
     {
         var ids = proprietario

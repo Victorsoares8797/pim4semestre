@@ -1,5 +1,6 @@
 import '../domain/models.dart';
 
+// Perfil e catálogo fictícios usados na demonstração sem conexão com a API.
 const demoUser = UserProfile(
   id: 'user-demo',
   name: 'Lucas Martins',

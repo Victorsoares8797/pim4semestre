@@ -3,6 +3,7 @@ using Buillon.Repositorio;
 
 namespace Buillon.Negocio;
 
+// Regras de entrada entre os controladores HTTP e a persistência dos restaurantes.
 public sealed class RestauranteNegocio(IRestauranteRepositorio restaurantes, AvaliacaoRepositorio avaliacoes)
 {
     public async Task<List<RestauranteResposta>> ListarDoProprietarioAsync(int fornecedor, int pagina, CancellationToken ct)
@@ -80,6 +81,8 @@ public sealed class RestauranteNegocio(IRestauranteRepositorio restaurantes, Ava
     public Task PublicarAsync(int id, int fornecedor, PublicacaoDto dto, CancellationToken ct) =>
         restaurantes.PublicarAsync(id, fornecedor, Obrigatorio(dto.Comentario, "Comentário", 1, 1000), ct);
 
+    // Limita o arquivo decodificado a 5 MB e reconhece o formato pelos bytes
+    // iniciais, sem confiar apenas na extensão ou no tipo informado pelo cliente.
     private static ImagemEstabelecimento? LerImagem(string? arquivo)
     {
         const int limite = 5 * 1024 * 1024;
@@ -98,6 +101,7 @@ public sealed class RestauranteNegocio(IRestauranteRepositorio restaurantes, Ava
         return tipo is null ? throw new ApiException(400, "Selecione uma foto JPG, PNG ou WebP.") : new(tipo, dados);
     }
 
+    // A avaliação usa 1 a 5 estrelas; a nota NPS opcional usa escala de 0 a 10.
     public Task<AvaliacaoResposta> AvaliarRestauranteAsync(int restaurante, int cliente, SalvarAvaliacaoDto dto,
         CancellationToken ct)
     {
@@ -107,6 +111,8 @@ public sealed class RestauranteNegocio(IRestauranteRepositorio restaurantes, Ava
             Obrigatorio(dto.Comment, "Comentário", 10, 1000), dto.NpsNota, ct);
     }
 
+    // Monta o contrato JSON do Flutter; os dados completos de edição só são
+    // incluídos quando a consulta solicita os restaurantes do proprietário.
     private static RestauranteResposta ParaResposta(Restaurante r, bool incluirDados)
     {
         var endereco = r.EnderecoPrincipal;

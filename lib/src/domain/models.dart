@@ -1,3 +1,4 @@
+/// Erro esperado cuja mensagem pode ser apresentada ao usuário.
 class AppException implements Exception {
   const AppException(this.message);
   final String message;
@@ -5,6 +6,7 @@ class AppException implements Exception {
   String toString() => message;
 }
 
+/// Dados públicos da conta; senha e token não fazem parte deste modelo.
 class UserProfile {
   const UserProfile({
     required this.id,
@@ -45,6 +47,7 @@ class UserProfile {
   };
 }
 
+/// Prato do cardápio, com imagem e preço opcional nos dados de exemplo.
 class Dish {
   const Dish({
     required this.name,
@@ -76,6 +79,7 @@ class RestaurantPost {
   final DateTime createdAt;
 }
 
+/// Informações exibidas no catálogo e nos detalhes do estabelecimento.
 class Restaurant {
   const Restaurant({
     required this.id,
@@ -105,6 +109,7 @@ class Restaurant {
   final List<Dish> dishes;
   final List<RestaurantPhoto> photos;
   final List<RestaurantPost> posts;
+  // Dados de edição enviados ao consultar os próprios estabelecimentos.
   final Map<String, dynamic>? details;
   final bool isExample;
   factory Restaurant.fromJson(Map<String, dynamic> json) => Restaurant(
@@ -149,6 +154,7 @@ class Restaurant {
   };
 }
 
+/// Avaliação ligada ao restaurante e ao cliente que a escreveu.
 class Review {
   const Review({
     required this.id,
@@ -199,6 +205,7 @@ class Review {
   };
 }
 
+/// Média e quantidade de avaliações usadas nos cartões e nas estatísticas.
 class RatingSummary {
   const RatingSummary(this.average, this.count);
   final double average;

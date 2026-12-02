@@ -23,5 +23,6 @@ public sealed record CadastroEstabelecimentoSiteDto(string? Nome, string? Descri
 public sealed record ItemCardapioDto(string? Nome, string? Descricao, string? Imagem, decimal Preco, string? Arquivo);
 public sealed record FotoRestauranteDto(string? Url, string? Legenda, string? Arquivo);
 public sealed record PublicacaoDto(string? Comentario);
+// O contrato diferencia as estrelas do aplicativo da pesquisa NPS opcional.
 public sealed record SalvarAvaliacaoDto(int Rating, string? Comment, int? NpsNota);
 public sealed record SalvarFavoritoDto(bool? Favorite);

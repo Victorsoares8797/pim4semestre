@@ -2,6 +2,7 @@ using Buillon.Modelos;
 
 namespace Buillon.Repositorio;
 
+// Define as operações de dados sem expor o Entity Framework aos controladores.
 public interface IRestauranteRepositorio
 {
     Task<List<Restaurante>> ListarPorAreaAsync(string? cidade, string? bairro, int pagina, int tamanho, CancellationToken ct);

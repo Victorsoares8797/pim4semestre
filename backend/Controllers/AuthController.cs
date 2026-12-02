@@ -6,6 +6,7 @@ using Microsoft.AspNetCore.RateLimiting;
 
 namespace Buillon.Api.Controllers;
 
+// Entrada do aplicativo: recebe JSON e devolve perfil, papel e token de sessão.
 [ApiController]
 [Route("api/auth")]
 public sealed class AuthController(AutenticacaoNegocio autenticacao, SessaoNegocio sessoes) : ControllerBase

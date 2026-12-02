@@ -108,6 +108,8 @@ function toggleComment() {
 
 // Envia a avaliação e adiciona o comentário na lista
 function submitComment() {
+  // Este formulário altera apenas a página aberta: não chama a API e não
+  // persiste nem carrega as avaliações enviadas pelo aplicativo conectado.
   // Se nenhuma nota foi selecionada, destaca a grade com borda vermelha por 1 segundo
   if (!selectedRating) {
     const g = document.getElementById('ratingGrid');

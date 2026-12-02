@@ -19,6 +19,12 @@ if ($Device -in @('chrome', 'edge', 'web-server')) {
 }
 & $FlutterPath pub get
 if ($LASTEXITCODE -ne 0) { throw 'Não foi possível resolver as dependências.' }
+if (-not $Demo) {
+    $enderecoApi = [Uri]$ApiUrl
+    if ($enderecoApi.IsLoopback -and $enderecoApi.Scheme -eq 'http') {
+        & (Join-Path $PSScriptRoot 'iniciar-site.ps1') -Porta $enderecoApi.Port -EmSegundoPlano
+    }
+}
 $taskRun = @('run', '-d', $Device)
 if ($Demo) {
     $taskRun += '--dart-define=BUILLON_API_URL='

@@ -4,6 +4,7 @@ import 'shell.dart';
 import 'theme.dart';
 import 'widgets.dart';
 
+/// Exibe o catálogo carregado pelo controlador, com busca, filtros e ordenação.
 class ExploreScreen extends StatefulWidget {
   const ExploreScreen({
     super.key,
@@ -26,6 +27,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
     super.dispose();
   }
 
+  // Permite encontrar nomes independentemente de acentos e maiúsculas.
   String _normalize(String value) {
     const from = 'áàâãäéèêëíìîïóòôõöúùûüç';
     const to = 'aaaaaeeeeiiiiooooouuuuc';

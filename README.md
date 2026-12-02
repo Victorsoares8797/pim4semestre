@@ -35,7 +35,7 @@ Use Flutter com Dart 3.11 ou superior. A versão usada para validar o projeto fo
 .\iniciar.ps1
 ```
 
-O app usa a API local na porta 5080. A configuração **Buillon no Chrome** do VS Code também abre o modo integrado. Em **Cadastre-se**, escolha **CPF** para acessar a área de clientes ou **CNPJ** para acessar o painel de estabelecimentos. Para indicar um SDK fora do PATH, passe `-FlutterPath` com o caminho de `flutter.bat`.
+O script inicia a API local na porta 5080 e confirma a conexão com o banco antes de abrir o app. A configuração **Buillon no Chrome** do VS Code também inicia a API automaticamente. Em **Cadastre-se**, escolha **CPF** para acessar a área de clientes ou **CNPJ** para acessar o painel de estabelecimentos. Para indicar um SDK fora do PATH, passe `-FlutterPath` com o caminho de `flutter.bat`.
 
 Para explorar os dados fictícios em memória, execute `.\iniciar.ps1 -Demo` e escolha **Explorar demonstração**.
 

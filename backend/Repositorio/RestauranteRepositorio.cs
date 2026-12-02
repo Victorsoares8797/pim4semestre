@@ -5,8 +5,11 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Buillon.Repositorio;
 
+// Concentra consultas e transações dos restaurantes no PostgreSQL.
 public class RestauranteRepositorio(BuillonContext context) : IRestauranteRepositorio
 {
+    // AsNoTracking reduz trabalho nas leituras; AsSplitQuery evita multiplicar
+    // linhas ao carregar várias coleções relacionadas na mesma consulta.
     private IQueryable<Restaurante> ConsultaCompleta() => context.Restaurantes.AsNoTracking()
         .Include(r => r.Categoria).Include(r => r.Enderecos)
         .Include(r => r.Cardapio).Include(r => r.Fotos).Include(r => r.Avaliacoes)
@@ -66,6 +69,7 @@ public class RestauranteRepositorio(BuillonContext context) : IRestauranteReposi
     public async Task<int> SalvarAsync(int? id, int fornecedor, SalvarRestauranteDto dto,
         CancellationToken ct, ImagemEstabelecimento? foto = null)
     {
+        // Restaurante, endereço e foto inicial são confirmados juntos.
         await using var transaction = await context.Database.BeginTransactionAsync(ct);
         if (!await context.Categorias.AnyAsync(c => c.Id == dto.CategoriaId, ct))
             throw new ApiException(400, "Categoria inválida.");
@@ -136,6 +140,7 @@ public class RestauranteRepositorio(BuillonContext context) : IRestauranteReposi
         await transaction.CommitAsync(ct);
     }
 
+    // Os bytes ficam no banco; o aplicativo recebe uma rota para ler a imagem.
     private string GravarImagem(int id, ImagemEstabelecimento imagem)
     {
         var chave = Guid.NewGuid();
@@ -146,6 +151,8 @@ public class RestauranteRepositorio(BuillonContext context) : IRestauranteReposi
         return $"api/restaurantes/imagens/{chave:D}";
     }
 
+    // A verificação de propriedade ocorre no servidor e bloqueia a linha durante
+    // a transação para impedir alterações concorrentes enquanto ela é usada.
     private async Task<Restaurante> VerificarProprietarioAsync(int id, int fornecedor, CancellationToken ct)
     {
         var restaurante = await context.Restaurantes

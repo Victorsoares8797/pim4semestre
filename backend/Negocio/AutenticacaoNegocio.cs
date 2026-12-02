@@ -5,6 +5,7 @@ using Microsoft.AspNetCore.Identity;
 
 namespace Buillon.Negocio;
 
+// Valida os dados da conta, verifica a senha e solicita a emissão da sessão.
 public sealed class AutenticacaoNegocio(IUsuarioRepositorio usuarios, IPasswordHasher<string> hasher,
     SessaoNegocio sessoes)
 {
@@ -18,6 +19,8 @@ public sealed class AutenticacaoNegocio(IUsuarioRepositorio usuarios, IPasswordH
             || senha.Length is < 6 or > 128 || string.IsNullOrWhiteSpace(senha))
             throw new ApiException(400, "Confira nome, e-mail e senha de 6 a 128 caracteres.");
 
+        // A regra atual confere formato e quantidade de dígitos, não os
+        // dígitos verificadores nem a existência do documento na Receita Federal.
         var documento = NormalizarDocumento(role == Perfis.Cliente ? dto.Cpf : dto.Documento);
         if (role == Perfis.Cliente && (documento.Length != 11 || !documento.All(char.IsAsciiDigit)))
             throw new ApiException(400, "Informe o CPF com 11 dígitos.");
@@ -27,6 +30,7 @@ public sealed class AutenticacaoNegocio(IUsuarioRepositorio usuarios, IPasswordH
         var usuario = new Usuario
         {
             Nome = nome, Email = email, Documento = documento, Role = role,
+            // O banco recebe o hash com salt, sem guardar a senha em texto puro.
             SenhaHash = hasher.HashPassword(email, senha)
         };
         usuario.Validar();
@@ -47,6 +51,7 @@ public sealed class AutenticacaoNegocio(IUsuarioRepositorio usuarios, IPasswordH
              (role == Perfis.Cliente ? documento.Length != 11 : documento.Length is not (11 or 14))))
             throw CredenciaisInvalidas();
 
+        // Uma mensagem única evita revelar se o e-mail ou documento está cadastrado.
         var conta = await usuarios.ObterPorEmailAsync(email, role, documento, ct);
         if (conta is null || !VerificarSenha(email, conta.SenhaHash, senha))
             throw CredenciaisInvalidas();

@@ -4,6 +4,7 @@ import '../domain/models.dart';
 import 'theme.dart';
 import 'widgets.dart';
 
+/// Abre o formulário, aproveitando a avaliação existente para permitir edição.
 Future<void> editReview(
   BuildContext context,
   AppController controller,
@@ -41,6 +42,7 @@ class _ReviewDialogState extends State<_ReviewDialog> {
     super.dispose();
   }
 
+  // O diálogo só fecha quando o controlador confirma a gravação.
   Future<void> _save() async {
     if (!_form.currentState!.validate()) return;
     if (_rating == 0) {

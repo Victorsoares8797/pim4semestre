@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+// Paleta compartilhada para manter a identidade visual entre as telas.
 const ink = Color(0xFF242D25);
 const muted = Color(0xFF777C74);
 const paper = Color(0xFFF9F8F4);
@@ -8,6 +9,7 @@ const orange = Color(0xFFC8663F);
 const line = Color(0xFFE8E8DF);
 const softGreen = Color(0xFFEDF1E8);
 
+/// Configura cores, tipografia e aparência padrão dos componentes Material.
 ThemeData buillonTheme() {
   final scheme = ColorScheme.fromSeed(
     seedColor: olive,

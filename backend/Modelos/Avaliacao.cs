@@ -2,6 +2,7 @@ using System.ComponentModel.DataAnnotations;
 
 namespace Buillon.Modelos;
 
+// Relaciona um cliente a um estabelecimento e mantém estrelas e NPS separados.
 public class Avaliacao : EntidadeBase
 {
     public int RestauranteId { get; set; }

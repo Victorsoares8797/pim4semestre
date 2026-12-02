@@ -5,6 +5,7 @@ import 'shell.dart';
 import 'theme.dart';
 import 'widgets.dart';
 
+/// Exibe o perfil da conta, seus favoritos e, para clientes, suas avaliações.
 class ProfileScreen extends StatefulWidget {
   const ProfileScreen({
     super.key,

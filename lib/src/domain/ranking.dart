@@ -1,5 +1,6 @@
 import 'models.dart';
 
+/// Calcula a média; uma lista vazia representa um restaurante ainda sem notas.
 RatingSummary summarize(Iterable<Review> reviews) {
   final list = reviews.toList();
   if (list.isEmpty) return const RatingSummary(0, 0);

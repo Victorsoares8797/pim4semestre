@@ -3,6 +3,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 
 namespace Buillon.Modelos;
 
+// Entidade persistida de cliente; ParaPerfil monta somente os dados de exibição.
 public class Usuario : EntidadeBase
 {
     [Required, MaxLength(100)] public string Nome { get; set; } = "";

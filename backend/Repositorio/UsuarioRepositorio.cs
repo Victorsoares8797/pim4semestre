@@ -4,6 +4,8 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Buillon.Repositorio;
 
+// Clientes e fornecedores ficam em tabelas separadas, com um contrato comum
+// para que a autenticação possa tratar os dois tipos de conta.
 public class UsuarioRepositorio(BuillonContext context) : IUsuarioRepositorio
 {
     public async Task<Usuario?> ObterPorEmailAsync(string email, string role = Perfis.Cliente,

@@ -4,6 +4,7 @@ import '../domain/validation.dart';
 import 'theme.dart';
 import 'widgets.dart';
 
+/// Formulário compartilhado pelo login e cadastro de clientes e proprietários.
 class AuthScreen extends StatefulWidget {
   const AuthScreen({
     super.key,
@@ -47,6 +48,7 @@ class _AuthScreenState extends State<AuthScreen> {
   }
 
   Future<void> _submit() async {
+    // Valida os campos antes de chamar o controlador e normaliza CPF/CNPJ.
     if (!_form.currentState!.validate()) return;
     final c = widget.controller;
     final document = c.supportsDemo
@@ -66,6 +68,7 @@ class _AuthScreenState extends State<AuthScreen> {
             document: document,
             owner: _owner,
           );
+    // A resposta pode chegar depois de a pessoa sair desta tela.
     if (!mounted) return;
     if (ok && widget.register) {
       Navigator.of(context).popUntil((route) => route.isFirst);

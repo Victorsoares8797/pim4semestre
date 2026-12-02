@@ -1,3 +1,4 @@
+// O site chama a API no mesmo servidor e usa o cookie de sessão HttpOnly.
 const api = '/api/site/auth';
 const form = document.querySelector('[data-auth]');
 const errorMessage = document.querySelector('[data-auth-error]');
@@ -14,6 +15,7 @@ let establishmentPage = 1;
 
 const maxPhotoSize = 5 * 1024 * 1024;
 
+// Padroniza as respostas das operações de conta e gestão de estabelecimentos.
 async function request(path, options) {
     const response = await fetch(`${api}/${path}`, options);
     if (response.status === 204) return null;
@@ -35,6 +37,7 @@ function showMessage(element, message) {
     element.hidden = !message;
 }
 
+// Converte a foto em texto Base64 para os endpoints que recebem JSON.
 function fileAsBase64(file) {
     if (file.size > maxPhotoSize) throw new Error('Escolha uma foto de até 5 MB.');
     return new Promise((resolve, reject) => {

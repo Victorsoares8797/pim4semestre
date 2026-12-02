@@ -3,6 +3,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 
 namespace Buillon.Modelos;
 
+// Entidade do estabelecimento e suas relações com endereço, pratos e avaliações.
 public class Restaurante : EntidadeBase
 {
     [Required, MaxLength(100)] public string Nome { get; private set; } = "";

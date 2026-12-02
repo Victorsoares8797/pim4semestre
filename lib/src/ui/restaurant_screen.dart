@@ -6,6 +6,7 @@ import 'review_dialog.dart';
 import 'theme.dart';
 import 'widgets.dart';
 
+/// Reúne apresentação, pratos, fotos e avaliações de um restaurante.
 class RestaurantScreen extends StatefulWidget {
   const RestaurantScreen({
     super.key,
@@ -29,6 +30,8 @@ class _RestaurantScreenState extends State<RestaurantScreen> {
     _loadDetails();
   }
 
+  // Na versão conectada, consulta os detalhes atuais ao abrir o restaurante.
+  // A demonstração continua usando o catálogo disponível em memória.
   Future<void> _loadDetails() async {
     final source = controller.repository;
     if (source is! EstablishmentRepository) return;

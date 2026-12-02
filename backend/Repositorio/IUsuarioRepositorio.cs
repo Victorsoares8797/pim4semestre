@@ -2,6 +2,7 @@ using Buillon.Modelos;
 
 namespace Buillon.Repositorio;
 
+// Contrato de persistência usado pela autenticação e pela edição de perfil.
 public interface IUsuarioRepositorio
 {
     Task<Usuario?> ObterPorEmailAsync(string email, string role = Perfis.Cliente,

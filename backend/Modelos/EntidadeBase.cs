@@ -8,5 +8,6 @@ public abstract class EntidadeBase
     public int Id { get; set; }
     [NotMapped]
     public DateTime DataCriacao { get; protected set; } = DateTime.UtcNow;
+    // Cada entidade implementa suas próprias regras mínimas de consistência.
     public abstract void Validar();
 }

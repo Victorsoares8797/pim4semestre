@@ -4,6 +4,7 @@ import 'shell.dart';
 import 'theme.dart';
 import 'widgets.dart';
 
+/// Apresenta o Top 10 já ordenado pelo controlador, sem gravar novas notas.
 class RankingScreen extends StatelessWidget {
   const RankingScreen({super.key, required this.controller});
   final AppController controller;

@@ -5,6 +5,7 @@ using Microsoft.IdentityModel.Tokens;
 
 namespace Buillon.Negocio;
 
+// Mantém os parâmetros usados tanto para assinar quanto para validar sessões.
 public sealed class ConfiguracaoJwt
 {
     public const string Emissor = "Buillon.Api";
@@ -18,6 +19,7 @@ public sealed class ConfiguracaoJwt
         Directory.CreateDirectory(diretorioPrivado);
         if (string.IsNullOrWhiteSpace(chave))
         {
+            // Reutilizar a chave local mantém tokens válidos após reiniciar a API.
             var arquivo = Path.Combine(diretorioPrivado, "jwt.key");
             if (!File.Exists(arquivo))
             {

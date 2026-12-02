@@ -7,6 +7,7 @@ public class Categoria
     public string Nome { get; set; } = "";
 }
 
+// O endereço pertence ao estabelecimento e é armazenado em tabela própria.
 public class Endereco
 {
     public int Id { get; set; }

@@ -23,6 +23,7 @@ public class BuillonContext(DbContextOptions<BuillonContext> options) : DbContex
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
+        // Relaciona propriedades C# às colunas existentes; não recria as tabelas.
         base.OnModelCreating(modelBuilder);
         modelBuilder.HasDefaultSchema("buillon");
         // A herança compartilha código C#, sem criar tabela EntidadeBase ou discriminador.
@@ -118,6 +119,7 @@ public class BuillonContext(DbContextOptions<BuillonContext> options) : DbContex
         avaliacao.Property(a => a.Id).HasColumnName("id_nps");
         avaliacao.Property(a => a.UsuarioId).HasColumnName("id_cliente");
         avaliacao.Property(a => a.RestauranteId).HasColumnName("id_estabelecimento");
+        // Preserva os nomes do banco: estrelas em nps_geral e NPS em nps_nota.
         avaliacao.Property(a => a.Nota).HasColumnName("nps_geral");
         avaliacao.Property(a => a.NpsNota).HasColumnName("nps_nota");
         avaliacao.Property(a => a.Comentario).HasColumnName("comentario");

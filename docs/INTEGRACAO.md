@@ -29,7 +29,7 @@ flutter pub get
 flutter run -d chrome --web-hostname localhost --web-port 5173 --dart-define=BUILLON_API_URL=http://localhost:5080
 ```
 
-Também é possível executar `.\iniciar.ps1`. O script usa `http://localhost:5080` por padrão. Se a aplicação web usar outra origem, defina `Buillon__OrigensWeb` antes de iniciar a API, com as origens separadas por vírgula.
+Também é possível executar `.\iniciar.ps1`. O script usa `http://localhost:5080` por padrão e inicia a API automaticamente quando o endereço HTTP é local. Antes de abrir o app, confere `/api/health`, que valida o banco. A configuração **Buillon no Chrome** do VS Code faz a mesma verificação. Para iniciar apenas a API em segundo plano, execute `.\iniciar-site.ps1 -EmSegundoPlano`. Se a aplicação web usar outra origem, defina `Buillon__OrigensWeb` antes de iniciar a API, com as origens separadas por vírgula.
 
 No modo integrado, contas **CPF** e **CNPJ** podem explorar o catálogo, consultar o Top 10, salvar favoritos e editar o perfil. Somente contas CPF podem publicar, editar ou excluir avaliações. A aba **Painel** aparece para contas CNPJ e permite cadastrar estabelecimentos e publicar fotos, pratos e comentários. As fotos escolhidas no aparelho são gravadas no PostgreSQL, com limite de 5 MB por imagem e suporte a JPG, PNG e WebP.
 

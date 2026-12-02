@@ -7,6 +7,8 @@ import 'package:http/http.dart' as http;
 import '../domain/models.dart';
 import '../domain/repository.dart';
 
+/// Traduz as ações do aplicativo em chamadas JSON para a API .NET.
+/// A conexão PostgreSQL permanece no servidor, fora do aplicativo.
 class HttpBuillonRepository
     implements BuillonRepository, EstablishmentRepository {
   HttpBuillonRepository(Uri baseUrl, {http.Client? client})
@@ -17,12 +19,14 @@ class HttpBuillonRepository
 
   final Uri _baseUrl;
   final http.Client _client;
+  // O token fica na memória desta instância e acompanha as chamadas protegidas.
   String? _token;
   bool _isOwner = false;
 
   @override
   bool get supportsDemo => false;
 
+  // Centraliza cabeçalhos, autenticação, limite de espera e mensagens de erro.
   Future<Object?> _request(
     String method,
     String path, {
@@ -71,6 +75,7 @@ class HttpBuillonRepository
     }
   }
 
+  // O papel retornado pelo servidor define se o perfil é de estabelecimento.
   Future<UserProfile> _authenticate(
     String path,
     Map<String, Object?> body,
@@ -128,6 +133,7 @@ class HttpBuillonRepository
   @override
   Future<List<Restaurant>> getRestaurants() => _restaurants('restaurantes');
 
+  // Percorre as páginas da API para reunir o catálogo completo no aplicativo.
   Future<List<Restaurant>> _restaurants(String path) async {
     const pageSize = 50;
     final restaurants = <Restaurant>[];
@@ -139,6 +145,7 @@ class HttpBuillonRepository
     }
   }
 
+  // Converte caminhos de imagens da API em endereços absolutos; preserva assets.
   String _imageUrl(String path) => path.startsWith('api/restaurantes/imagens/')
       ? _baseUrl.resolve(path).toString()
       : path;
@@ -196,6 +203,7 @@ class HttpBuillonRepository
     Uint8List bytes,
     String caption,
   ) async {
+    // Base64 transporta os bytes da foto dentro do corpo JSON da requisição.
     await _request(
       'POST',
       'restaurantes/$id/fotos',

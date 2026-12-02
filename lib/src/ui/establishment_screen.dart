@@ -8,6 +8,7 @@ import '../domain/models.dart';
 import '../domain/repository.dart';
 import 'widgets.dart';
 
+/// Painel para administrar os estabelecimentos pertencentes à conta CNPJ.
 class EstablishmentScreen extends StatefulWidget {
   const EstablishmentScreen({
     super.key,
@@ -59,6 +60,7 @@ class _EstablishmentScreenState extends State<EstablishmentScreen> {
 
   @override
   Widget build(BuildContext context) {
+    // A seleção do painel usa os próprios restaurantes, sem filtrar o Explorar.
     final restaurants = controller.myRestaurants;
     final current =
         restaurants.where((item) => item.id == _selected).firstOrNull ??
@@ -430,6 +432,7 @@ class _PublicationFormState extends State<_PublicationForm> {
     super.dispose();
   }
 
+  // Abre a galeria e limita o tamanho da foto antes de enviá-la ao servidor.
   Future<void> _pick() async {
     setState(() {
       _picking = true;
@@ -477,6 +480,7 @@ class _PublicationFormState extends State<_PublicationForm> {
     final repository = widget.repository;
     final id = widget.id;
     final text = _description.text.trim();
+    // Foto, prato e publicação usam rotas diferentes da mesma API.
     final ok = await widget.controller.changeEstablishment(
       () => switch (kind) {
         _Content.photo => repository.addRestaurantPhoto(id, photo!, text),

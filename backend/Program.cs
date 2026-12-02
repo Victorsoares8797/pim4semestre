@@ -8,6 +8,8 @@ using Microsoft.Extensions.FileProviders;
 using Npgsql;
 
 var builder = WebApplication.CreateBuilder(args);
+// A configuração privada complementa a configuração padrão; variáveis de
+// ambiente têm prioridade. A senha do banco fica somente no servidor.
 builder.Configuration.AddJsonFile("appsettings.Local.json", optional: true).AddEnvironmentVariables();
 builder.Services.AddDbContext<BuillonContext>(options =>
 {
@@ -16,6 +18,7 @@ builder.Services.AddDbContext<BuillonContext>(options =>
         throw new ApiException(503, "Configure ConnectionStrings:Supabase no servidor.");
     options.UseNpgsql(conexao);
 });
+// A injeção de dependências entrega a cada requisição seus serviços e contexto.
 builder.Services.AddScoped<IUsuarioRepositorio, UsuarioRepositorio>();
 builder.Services.AddScoped<IRestauranteRepositorio, RestauranteRepositorio>();
 builder.Services.AddScoped<AvaliacaoRepositorio>();
@@ -26,6 +29,7 @@ var configuracaoJwt = new ConfiguracaoJwt(builder.Configuration["Jwt:Key"],
     Path.Combine(builder.Environment.ContentRootPath, ".local"));
 builder.Services.AddSingleton(configuracaoJwt);
 builder.Services.AddSingleton<SessaoNegocio>();
+// Antes de permitir uma rota protegida, confere assinatura, validade e revogação.
 builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
     .AddJwtBearer(options =>
     {
@@ -42,6 +46,7 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
         };
     });
 builder.Services.AddAuthorization();
+// Limita tentativas nas rotas de autenticação para reduzir abuso de login.
 builder.Services.AddRateLimiter(options =>
 {
     options.RejectionStatusCode = 429;
@@ -49,6 +54,7 @@ builder.Services.AddRateLimiter(options =>
         context.Connection.RemoteIpAddress?.ToString() ?? "local",
         _ => new FixedWindowRateLimiterOptions { PermitLimit = 20, Window = TimeSpan.FromMinutes(1) }));
 });
+// CORS permite que o app web na porta 5173 chame a API na porta 5080.
 var origens = (builder.Configuration["Buillon:OrigensWeb"] ?? "http://localhost:5173,http://127.0.0.1:5173")
     .Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
 builder.Services.AddCors(options => options.AddDefaultPolicy(policy =>
@@ -58,6 +64,7 @@ builder.Services.AddOpenApi();
 
 var app = builder.Build();
 if (app.Environment.IsDevelopment()) app.MapOpenApi();
+// Converte falhas conhecidas em respostas HTTP sem expor detalhes do banco.
 app.UseExceptionHandler(handler => handler.Run(async context =>
 {
     var error = context.Features.Get<Microsoft.AspNetCore.Diagnostics.IExceptionHandlerFeature>()?.Error;
@@ -75,6 +82,7 @@ app.UseExceptionHandler(handler => handler.Run(async context =>
     await context.Response.WriteAsJsonAsync(new { message });
 }));
 
+// O mesmo servidor também entrega as páginas e os arquivos do site HTML.
 var arquivosWeb = app.Environment.WebRootFileProvider;
 if (!arquivosWeb.GetFileInfo("site.html").Exists)
 {
@@ -102,9 +110,11 @@ if (arquivosWeb.GetFileInfo("site.html").Exists)
 }
 app.UseCors();
 app.UseRateLimiter();
+// A identidade deve ser reconhecida antes de conferir os papéis autorizados.
 app.UseAuthentication();
 app.UseAuthorization();
 app.MapControllers();
+// O diagnóstico consulta o banco e os objetos esperados, não apenas o servidor.
 app.MapGet("/api/health", async (BuillonContext database, CancellationToken ct) =>
 {
     var pronto = await database.Database.SqlQuery<bool>($"""

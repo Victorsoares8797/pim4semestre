@@ -24,6 +24,7 @@ public sealed class SessaoNegocio
             : [];
     }
 
+    // O token identifica a conta e seu papel por até oito horas; não contém senha.
     public SessaoUsuario Abrir(PerfilUsuario perfil, string role)
     {
         var claims = new[]
@@ -61,6 +62,8 @@ public sealed class SessaoNegocio
         lock (_cadeado) return _revogados.ContainsKey(id);
     }
 
+    // JWTs já emitidos precisam entrar na lista de revogação para o logout
+    // impedir sua reutilização. A lista persiste entre reinicializações locais.
     public void Encerrar(string header)
     {
         var usuario = Identificar(header);
